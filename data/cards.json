@@ -1,0 +1,1220 @@
+{
+  "age_cards": {
+    "1": [
+      {
+        "name": "Clay Pit",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "choices": [
+            ["ORE"],
+            ["CLAY"]
+          ]
+        },
+        "effect": "Produces 1 of: Ore, Clay (choose freely each time it's used)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 1]
+      },
+      {
+        "name": "Clay Pool",
+        "color": "BROWN",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "CLAY": 1
+          }
+        },
+        "effect": "Produces 1 Clay",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Excavation",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "choices": [
+            ["STONE"],
+            ["CLAY"]
+          ]
+        },
+        "effect": "Produces 1 of: Stone, Clay (choose freely each time it's used)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 1, 1, 1, 1]
+      },
+      {
+        "name": "Forest Cave",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "choices": [
+            ["WOOD"],
+            ["ORE"]
+          ]
+        },
+        "effect": "Produces 1 of: Wood, Ore (choose freely each time it's used)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 0, 1, 1, 1]
+      },
+      {
+        "name": "Lumber Yard",
+        "color": "BROWN",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "WOOD": 1
+          }
+        },
+        "effect": "Produces 1 Wood",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Mine",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "choices": [
+            ["STONE"],
+            ["ORE"]
+          ]
+        },
+        "effect": "Produces 1 of: Stone, Ore (choose freely each time it's used)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 0, 0, 1, 1]
+      },
+      {
+        "name": "Ore Vein",
+        "color": "BROWN",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "ORE": 1
+          }
+        },
+        "effect": "Produces 1 Ore",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Stone Pit",
+        "color": "BROWN",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "STONE": 1
+          }
+        },
+        "effect": "Produces 1 Stone",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Timber Yard",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "choices": [
+            ["WOOD"],
+            ["STONE"]
+          ]
+        },
+        "effect": "Produces 1 of: Wood, Stone (choose freely each time it's used)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 1]
+      },
+      {
+        "name": "Tree Farm",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "choices": [
+            ["WOOD"],
+            ["CLAY"]
+          ]
+        },
+        "effect": "Produces 1 of: Wood, Clay (choose freely each time it's used)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 0, 0, 1, 1]
+      },
+      {
+        "name": "Glassworks",
+        "color": "GREY",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "GLASS": 1
+          }
+        },
+        "effect": "Produces 1 Glass",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Loom",
+        "color": "GREY",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Produces 1 Textile",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Press",
+        "color": "GREY",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Produces 1 Papyrus",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "East Trading Post",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "Buy Wood, Ore, Stone, Clay from your right-hand neighbor for 1 coin each (instead of 2)",
+        "chain_from": [],
+        "chain_to": ["Forum"],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Marketplace",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "Buy Glass, Papyrus, Textile from either neighbor for 1 coin each (instead of 2)",
+        "chain_from": [],
+        "chain_to": ["Caravansery"],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Tavern",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "Gain 5 coins immediately",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 1, 2, 2, 3]
+      },
+      {
+        "name": "West Trading Post",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "Buy Wood, Ore, Stone, Clay from your left-hand neighbor for 1 coin each (instead of 2)",
+        "chain_from": [],
+        "chain_to": ["Forum"],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Altar",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "2 Victory Points (fixed)",
+        "chain_from": [],
+        "chain_to": ["Temple"],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Baths",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 1
+          }
+        },
+        "effect": "3 Victory Points (fixed)",
+        "chain_from": [],
+        "chain_to": ["Aqueduct"],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Pawnshop",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "3 Victory Points (fixed)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 1, 1, 1, 2]
+      },
+      {
+        "name": "Theater",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "2 Victory Points (fixed)",
+        "chain_from": [],
+        "chain_to": ["Statue"],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Apothecary",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Science symbol: Compass",
+        "chain_from": [],
+        "chain_to": ["Stables", "Dispensary"],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Scriptorium",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Science symbol: Tablet",
+        "chain_from": [],
+        "chain_to": ["Courthouse", "Library"],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Workshop",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "GLASS": 1
+          }
+        },
+        "effect": "Science symbol: Gear",
+        "chain_from": [],
+        "chain_to": ["Archery Range", "Laboratory"],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Barracks",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 1
+          }
+        },
+        "effect": "1 Military Shield",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Guard Tower",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 1
+          }
+        },
+        "effect": "1 Military Shield",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Stockade",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1
+          }
+        },
+        "effect": "1 Military Shield",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 2]
+      }
+    ],
+    "2": [
+      {
+        "name": "Brickyard",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "CLAY": 2
+          }
+        },
+        "effect": "Produces 2 Clay",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Foundry",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "ORE": 2
+          }
+        },
+        "effect": "Produces 2 Ore",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Quarry",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "STONE": 2
+          }
+        },
+        "effect": "Produces 2 Stone",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Sawmill",
+        "color": "BROWN",
+        "cost": {
+          "coins": 1,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "WOOD": 2
+          }
+        },
+        "effect": "Produces 2 Wood",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Glassworks",
+        "color": "GREY",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "GLASS": 1
+          }
+        },
+        "effect": "Produces 1 Glass",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Loom",
+        "color": "GREY",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Produces 1 Textile",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Press",
+        "color": "GREY",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "production": {
+          "fixed": {
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Produces 1 Papyrus",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Bazar",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "Gain 2 coins for each Grey card on your own board, your left neighbor's board, and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 1, 1, 1, 2]
+      },
+      {
+        "name": "Caravansery",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 2
+          }
+        },
+        "production": {
+          "choices": [
+            ["WOOD"],
+            ["STONE"],
+            ["ORE"],
+            ["CLAY"]
+          ]
+        },
+        "effect": "Produces 1 of: Wood, Stone, Ore, Clay (choose freely each time it's used); (cannot be sold to neighbors via Trading Posts/Marketplace)",
+        "chain_from": ["Marketplace"],
+        "chain_to": ["Lighthouse"],
+        "counts": [1, 1, 2, 3, 3]
+      },
+      {
+        "name": "Forum",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 2
+          }
+        },
+        "production": {
+          "choices": [
+            ["GLASS"],
+            ["PAPYRUS"],
+            ["TEXTILE"]
+          ]
+        },
+        "effect": "Produces 1 of: Glass, Papyrus, Textile (choose freely each time it's used); (cannot be sold to neighbors via Trading Posts/Marketplace)",
+        "chain_from": ["East Trading Post", "West Trading Post"],
+        "chain_to": ["Haven"],
+        "counts": [1, 1, 1, 2, 3]
+      },
+      {
+        "name": "Vineyard",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {}
+        },
+        "effect": "Gain 1 coin for each Brown card on your own board, your left neighbor's board, and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Aqueduct",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 3
+          }
+        },
+        "effect": "5 Victory Points (fixed)",
+        "chain_from": ["Baths"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Courthouse",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 2,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "4 Victory Points (fixed)",
+        "chain_from": ["Scriptorium"],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Statue",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "ORE": 2
+          }
+        },
+        "effect": "4 Victory Points (fixed)",
+        "chain_from": ["Theater"],
+        "chain_to": ["Gardens"],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Temple",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "CLAY": 1,
+            "GLASS": 1
+          }
+        },
+        "effect": "3 Victory Points (fixed)",
+        "chain_from": ["Altar"],
+        "chain_to": ["Pantheon"],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Dispensary",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 2,
+            "GLASS": 1
+          }
+        },
+        "effect": "Science symbol: Compass",
+        "chain_from": ["Apothecary"],
+        "chain_to": ["Arena", "Lodge"],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Laboratory",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 2,
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Science symbol: Gear",
+        "chain_from": ["Workshop"],
+        "chain_to": ["Siege Workshop", "Observatory"],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Library",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 2,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Science symbol: Tablet",
+        "chain_from": ["Scriptorium"],
+        "chain_to": ["Senate", "University"],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "School",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Science symbol: Tablet",
+        "chain_from": [],
+        "chain_to": ["Academy", "Study"],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Archery Range",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 2,
+            "ORE": 1
+          }
+        },
+        "effect": "2 Military Shields",
+        "chain_from": ["Workshop"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Stables",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "ORE": 1,
+            "CLAY": 1
+          }
+        },
+        "effect": "2 Military Shields",
+        "chain_from": ["Apothecary"],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Training Ground",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "ORE": 2
+          }
+        },
+        "effect": "2 Military Shields",
+        "chain_from": [],
+        "chain_to": ["Circus"],
+        "counts": [0, 1, 1, 2, 3]
+      },
+      {
+        "name": "Walls",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 3
+          }
+        },
+        "effect": "2 Military Shields",
+        "chain_from": [],
+        "chain_to": ["Fortifications"],
+        "counts": [1, 1, 1, 1, 2]
+      }
+    ],
+    "3": [
+      {
+        "name": "Arena",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 1,
+            "STONE": 2
+          }
+        },
+        "effect": "Gain 3 coins and 1 Victory Point for each built Wonder stage on your own board",
+        "chain_from": ["Dispensary"],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 3]
+      },
+      {
+        "name": "Chamber of Commerce",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 2,
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Gain 2 coins and 2 Victory Points for each Grey card on your own board",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [0, 1, 1, 2, 2]
+      },
+      {
+        "name": "Haven",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "ORE": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Gain 1 coin and 1 Victory Point for each Brown card on your own board",
+        "chain_from": ["Forum"],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Lighthouse",
+        "color": "YELLOW",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 1,
+            "GLASS": 1
+          }
+        },
+        "effect": "Gain 1 coin and 1 Victory Point for each Yellow card on your own board",
+        "chain_from": ["Caravansery"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Gardens",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "CLAY": 2
+          }
+        },
+        "effect": "5 Victory Points (fixed)",
+        "chain_from": ["Statue"],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Palace",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "ORE": 1,
+            "STONE": 1,
+            "CLAY": 1,
+            "GLASS": 1,
+            "PAPYRUS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "8 Victory Points (fixed)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Pantheon",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 1,
+            "CLAY": 2,
+            "GLASS": 1,
+            "PAPYRUS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "7 Victory Points (fixed)",
+        "chain_from": ["Temple"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Senate",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 2,
+            "ORE": 1,
+            "STONE": 1
+          }
+        },
+        "effect": "6 Victory Points (fixed)",
+        "chain_from": ["Library"],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Town Hall",
+        "color": "BLUE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 1,
+            "STONE": 2,
+            "GLASS": 1
+          }
+        },
+        "effect": "6 Victory Points (fixed)",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 1, 2, 3, 3]
+      },
+      {
+        "name": "Academy",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 3,
+            "GLASS": 1
+          }
+        },
+        "effect": "Science symbol: Compass",
+        "chain_from": ["School"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Lodge",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 2,
+            "PAPYRUS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Science symbol: Compass",
+        "chain_from": ["Dispensary"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 2, 2]
+      },
+      {
+        "name": "Observatory",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 2,
+            "GLASS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Science symbol: Gear",
+        "chain_from": ["Laboratory"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Study",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "PAPYRUS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Science symbol: Gear",
+        "chain_from": ["School"],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "University",
+        "color": "GREEN",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 2,
+            "GLASS": 1,
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Science symbol: Tablet",
+        "chain_from": ["Library"],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 2]
+      },
+      {
+        "name": "Arsenal",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 2,
+            "ORE": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "3 Military Shields",
+        "chain_from": [],
+        "chain_to": [],
+        "counts": [1, 2, 2, 2, 3]
+      },
+      {
+        "name": "Circus",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 1,
+            "STONE": 3
+          }
+        },
+        "effect": "3 Military Shields",
+        "chain_from": ["Training Ground"],
+        "chain_to": [],
+        "counts": [0, 1, 2, 3, 3]
+      },
+      {
+        "name": "Fortifications",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 3,
+            "STONE": 1
+          }
+        },
+        "effect": "3 Military Shields",
+        "chain_from": ["Walls"],
+        "chain_to": [],
+        "counts": [1, 1, 1, 1, 2]
+      },
+      {
+        "name": "Siege Workshop",
+        "color": "RED",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "CLAY": 3
+          }
+        },
+        "effect": "3 Military Shields",
+        "chain_from": ["Laboratory"],
+        "chain_to": [],
+        "counts": [1, 1, 2, 2, 2]
+      },
+      {
+        "name": "Builders Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "STONE": 2,
+            "CLAY": 2,
+            "GLASS": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each built Wonder stage on your left neighbor's board, your own board, and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Craftsmens Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 2,
+            "STONE": 2
+          }
+        },
+        "effect": "Gain 2 Victory Points for each Grey card on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Magistrates Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 3,
+            "STONE": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Blue card on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Philosophers Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 3,
+            "PAPYRUS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Green card on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Scientists Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 2,
+            "ORE": 2,
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Science symbol: player's choice (any one symbol)",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Shipowners Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 3,
+            "GLASS": 1,
+            "PAPYRUS": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Brown, Grey, Purple card on your own board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Spies Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "CLAY": 3,
+            "GLASS": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Red card on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Strategists Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "ORE": 2,
+            "STONE": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Military Defeat token on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Traders Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "GLASS": 1,
+            "PAPYRUS": 1,
+            "TEXTILE": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Yellow card on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      },
+      {
+        "name": "Workers Guild",
+        "color": "PURPLE",
+        "cost": {
+          "coins": 0,
+          "resources": {
+            "WOOD": 1,
+            "ORE": 2,
+            "STONE": 1,
+            "CLAY": 1
+          }
+        },
+        "effect": "Gain 1 Victory Point for each Brown card on your left neighbor's board and your right neighbor's board",
+        "chain_from": [],
+        "chain_to": []
+      }
+    ]
+  }
+}
