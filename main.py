@@ -5,16 +5,19 @@ import secrets
 from networking.packet import Packet
 from networking.udp_manager import UDPManager
 from lobby.seed_manager import SeedManager
+from lobby.lobby_manager import LobbyManager
 
 VERSION = 1
 
-PORT = int(input("Port: "))
-PEER_ID = int(input("Peer ID: "))
+NAME = input("Display Name: ")
+ROOM = input("Room Code: ")
+PORT = int(input("Game Port (e.g. 8001): "))
+VERBOSE = input("Verbose mode? (y/n): ").lower() == "y"
 
-SESSION_ID = b"1234567890123456"
+lobby = LobbyManager(display_name=NAME, room_code=ROOM, game_port=PORT, verbose=VERBOSE)
+SESSION_ID, PEER_ID, MANIFEST = lobby.run()
 
 udp = UDPManager(PORT)
-
 seed_manager = SeedManager()
 
 received_commitments = {}
@@ -25,11 +28,6 @@ card_commitment = None
 received_card_commitments = {}
 
 seq = 1
-
-VERBOSE = (
-    input("Verbose mode? (y/n): ")
-    .lower() == "y"
-)
 
 def log(msg):
 
