@@ -16,8 +16,19 @@ def get_player_production_slots(
     Returns a list of production slots. Each slot is a set of resources it can produce.
     Example: [{"CLAY"}, {"ORE", "CLAY"}] means 1 Clay + 1 choice of Ore or Clay.
     """
+    DEFAULT_WONDER_STARTS = {
+        "Alexandria": "GLASS",
+        "Babylon": "CLAY",
+        "Ephesos": "PAPYRUS",
+        "Gizah": "STONE",
+        "Halikarnassus": "TEXTILE",
+        "Olympia": "WOOD",
+        "Rhodos": "ORE",
+    }
+
     wonder = WONDERS[wonder_board][wonder_side]
-    slots = [{wonder["start_resource"]}]
+    start_res = wonder.get("starting_resource") or wonder.get("start_resource") or DEFAULT_WONDER_STARTS[wonder_board]
+    slots = [{start_res}]
 
     # 1. Check built cards
     for card_name in built_cards:
