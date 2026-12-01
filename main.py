@@ -19,6 +19,15 @@ received_commitments = {}
 
 seq = 1
 
+VERBOSE = (
+    input("Verbose mode? (y/n): ")
+    .lower() == "y"
+)
+
+def log(msg):
+
+    if VERBOSE:
+        print(msg)
 
 def receiver():
 
@@ -31,11 +40,19 @@ def receiver():
 
         packet = Packet.unpack(data)
 
-        print("\n=== RECEIVED ===")
+        if VERBOSE:
+            print("\n=== RECEIVED ===")
+
+        log(
+            f"[RECV] "
+            f"type={hex(packet.msg_type)} "
+            f"seq={packet.sequence_number} "
+            f"payload={packet.payload}"
+        )
 
         if packet.msg_type == 0x05:
 
-            print("HELLO received")
+            log("HELLO received")
 
             reply = Packet(
                 version=1,
@@ -46,7 +63,14 @@ def receiver():
                 payload={},
                 sequence_number=1
             )
-
+            
+            log(
+                f"[SEND] "
+                f"type={hex(reply.msg_type)} "
+                f"seq={reply.sequence_number} "
+                f"payload={reply.payload}"
+            )
+            
             udp.send(
                 addr[0],
                 addr[1],
@@ -55,7 +79,7 @@ def receiver():
 
         elif packet.msg_type == 0x06:
 
-            print("HELLO_ACK received")
+            log("HELLO_ACK received")
 
         elif packet.msg_type == 0x07:
 
@@ -63,11 +87,11 @@ def receiver():
                 packet.sender_peer_id
             ] = packet.payload["commitment"]
 
-            print("SEED_COMMIT received")
+            log("SEED_COMMIT received")
 
         elif packet.msg_type == 0x08:
 
-            print("SEED_REVEAL received")
+            log("SEED_REVEAL received")
 
             nonce = packet.payload["nonce"]
 
@@ -80,17 +104,17 @@ def receiver():
                 commitment
             )
 
-            print("VALID:", valid)
+            log(f"VALID: {valid}")
             
         elif packet.msg_type == 0x09:
 
-            print("RING_CONFIRM received")
+            log("RING_CONFIRM received")
 
-            print(packet.payload)
+            log(packet.payload)
 
         else:
 
-            print(packet.payload)
+            log(packet.payload)
 
 
 threading.Thread(
@@ -200,6 +224,13 @@ while True:
 
         print("Invalid option")
         continue
+
+    log(
+        f"[SEND] "
+        f"type={hex(packet.msg_type)} "
+        f"seq={packet.sequence_number} "
+        f"payload={packet.payload}"
+    )
 
     udp.send(
         "127.0.0.1",
