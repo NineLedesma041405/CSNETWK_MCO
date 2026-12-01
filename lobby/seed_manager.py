@@ -20,7 +20,7 @@ class SeedManager:
         self.selected_guilds = []  
         self.age_decks = {}
 
-    def generate_commit(self)-> str::
+    def generate_commit(self)-> str:
         raw_bytes = secrets.token_bytes(32)
         self.nonce = raw_bytes.hex()
         self.commitment = hashlib.sha256(raw_bytes).hexdigest()
