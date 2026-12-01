@@ -1,4 +1,6 @@
 import threading
+import hashlib
+import secrets
 
 from networking.packet import Packet
 from networking.udp_manager import UDPManager
@@ -16,6 +18,11 @@ udp = UDPManager(PORT)
 seed_manager = SeedManager()
 
 received_commitments = {}
+
+card_nonce = None
+card_commitment = None
+
+received_card_commitments = {}
 
 seq = 1
 
@@ -111,6 +118,49 @@ def receiver():
             log("RING_CONFIRM received")
 
             log(packet.payload)
+            
+        elif packet.msg_type == 0x0A:
+
+            received_card_commitments[
+                packet.sender_peer_id
+            ] = packet.payload["commitment"]
+
+            log("CARD_COMMIT received")
+            
+        elif packet.msg_type == 0x0B:
+
+            log("CARD_REVEAL received")
+
+            card = packet.payload["card"]
+            action = packet.payload["action"]
+            nonce = packet.payload["nonce"]
+
+            commitment = received_card_commitments.get(
+                packet.sender_peer_id
+            )
+
+            calculated = hashlib.sha256(
+                (
+                    card +
+                    action +
+                    nonce
+                ).encode()
+            ).hexdigest()
+
+            log(
+                f"CARD VALID: "
+                f"{calculated == commitment}"
+            )
+            
+        elif packet.msg_type == 0x0C:
+
+            log("ACTION_ANNOUNCE received")
+            log(packet.payload)
+            
+        elif packet.msg_type == 0x0D:
+
+            log("HAND_PASS received")
+            log(packet.payload)
 
         else:
 
@@ -131,6 +181,10 @@ while True:
     print("3. SEED_COMMIT")
     print("4. SEED_REVEAL")
     print("5. RING_CONFIRM")
+    print("6. CARD_COMMIT")
+    print("7. CARD_REVEAL")
+    print("8. ACTION_ANNOUNCE")
+    print("9. HAND_PASS")
     print("0. EXIT")            # always last
 
     choice = input("> ")
@@ -216,6 +270,86 @@ while True:
                 "seat": PEER_ID - 1,
                 "wonder_board": "Alexandria",
                 "wonder_side": "A"
+            },
+            seq
+        )
+        
+    elif choice == "6":
+
+        card = input("Card: ")
+        action = input("Action: ")
+
+        card_nonce = secrets.token_hex(32)
+
+        card_commitment = hashlib.sha256(
+            (
+                card +
+                action +
+                card_nonce
+            ).encode()
+        ).hexdigest()
+
+        packet = Packet(
+            VERSION,
+            0x0A,
+            0,
+            SESSION_ID,
+            PEER_ID,
+            {
+                "commitment": card_commitment
+            },
+            seq
+        )
+        
+    elif choice == "7":
+
+        if card_nonce is None:
+            print("Run CARD_COMMIT first!")
+            continue
+
+        card = input("Card: ")
+        action = input("Action: ")
+
+        packet = Packet(
+            VERSION,
+            0x0B,
+            0,
+            SESSION_ID,
+            PEER_ID,
+            {
+                "card": card,
+                "action": action,
+                "nonce": card_nonce
+            },
+            seq
+        )
+        
+    elif choice == "8":
+
+        action = input("Action: ")
+
+        packet = Packet(
+            VERSION,
+            0x0C,
+            0,
+            SESSION_ID,
+            PEER_ID,
+            {
+                "action": action
+            },
+            seq
+        )
+    
+    elif choice == "9":
+
+        packet = Packet(
+            VERSION,
+            0x0D,
+            0,
+            SESSION_ID,
+            PEER_ID,
+            {
+                "direction": "left"
             },
             seq
         )
