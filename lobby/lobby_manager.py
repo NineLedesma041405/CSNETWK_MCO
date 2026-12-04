@@ -8,10 +8,10 @@ from messages import message_types as MT
 from networking.packet import Packet
 
 LOBBY_PORT = 7777
-T_ANNOUNCE = 2.0  
-T_STALE = 6.0  
-T_QUIET = 3.0 
-T_TIMEOUT = 120.0  
+T_ANNOUNCE = 2.0
+T_STALE = 6.0
+T_QUIET = 3.0
+T_TIMEOUT = 120.0
 MIN_PLAYERS = 3
 
 
@@ -25,17 +25,18 @@ class LobbyManager:
 
     self.session_id = hashlib.sha256(room_code.encode("utf-8")).digest()[:16]
     self.my_lobby_peer_id = os.urandom(16).hex()
+    self.lobby_port = LOBBY_PORT + max(0, game_port - 8001)
 
     self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     if hasattr(socket, "SO_REUSEPORT"):
       self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
     self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-    self.sock.bind(("", LOBBY_PORT))
+    self.sock.bind(("127.0.0.1", self.lobby_port))
     self.sock.setblocking(False)
 
-    self.roster = {}  
-    self.acks_received = set()  
+    self.roster = {}
+    self.acks_received = set()
     self.proposed_hash = None
     self.last_change = time.time()
     self.last_announce = 0.0
@@ -45,18 +46,30 @@ class LobbyManager:
     if self.verbose:
       print(f"[{direction} LOBBY] type={hex(pkt.msg_type)} payload={pkt.payload}")
 
+  def _target_lobby_ports(self) -> set[int]:
+    ports = {LOBBY_PORT + i for i in range(6)}
+    for info in self.roster.values():
+      gport = info.get("port")
+      if isinstance(gport, int):
+        ports.add(LOBBY_PORT + max(0, gport - 8001))
+    return ports
+
   def _broadcast(self, msg_type: int, payload: dict):
     pkt = Packet(1, msg_type, 0, self.session_id, 0xFFFF, payload)
-    self.sock.sendto(pkt.pack(), ("255.255.255.255", LOBBY_PORT))
+    raw = pkt.pack()
+    for port in self._target_lobby_ports():
+      try:
+        self.sock.sendto(raw, ("127.0.0.1", port))
+      except OSError:
+        pass
     self._log("SEND", pkt)
 
   def run(self):
     """Blocks until lobby forms a session, then returns (session_id, my_peer_id, manifest)."""
-    print(f"[LOBBY] Searching under room '{self.room_code}'...")
+    print(f"[LOBBY] Searching under room '{self.room_code}' on lobby port {self.lobby_port}...")
     try:
       while True:
         now = time.time()
-
 
         if now - self.last_announce >= T_ANNOUNCE:
           presence = {
@@ -74,6 +87,8 @@ class LobbyManager:
             raw, addr = self.sock.recvfrom(4096)
           except BlockingIOError:
             break
+          except ConnectionResetError:
+            continue
           pkt = Packet.unpack(raw)
           if pkt.session_id != self.session_id:
             continue
@@ -100,14 +115,29 @@ class LobbyManager:
             if pkt.payload.get("participants") == sorted_ids:
               p_hash = hashlib.sha256(json.dumps(sorted_ids).encode()).hexdigest()
               self.proposed_hash = p_hash
-              self._broadcast(MT.LOBBY_START_ACK, {"participants_hash": p_hash})
-              self.acks_received.add(addr)
+              self.acks_received.add(self.my_lobby_peer_id)
+              self._broadcast(
+                  MT.LOBBY_START_ACK,
+                  {
+                      "lobby_peer_id": self.my_lobby_peer_id,
+                      "participants_hash": p_hash,
+                  },
+              )
 
           elif pkt.msg_type == MT.LOBBY_START_ACK:
-            if self.proposed_hash and pkt.payload.get("participants_hash") == self.proposed_hash:
-              self.acks_received.add(addr)
+            ack_pid = pkt.payload.get("lobby_peer_id")
+            if (
+                self.proposed_hash
+                and ack_pid in self.roster
+                and pkt.payload.get("participants_hash") == self.proposed_hash
+            ):
+              self.acks_received.add(ack_pid)
 
-        stale = [pid for pid, info in self.roster.items() if now - info["last_seen"] > T_STALE]
+        stale = [
+            pid
+            for pid, info in self.roster.items()
+            if pid != self.my_lobby_peer_id and (now - info["last_seen"] > T_STALE)
+        ]
         for pid in stale:
           del self.roster[pid]
           self.last_change = now
@@ -121,13 +151,25 @@ class LobbyManager:
           if self.proposed_hash != p_hash:
             self.proposed_hash = p_hash
             self.acks_received.clear()
+            self.acks_received.add(self.my_lobby_peer_id)
             self._broadcast(MT.LOBBY_START_VOTE, {"participants": sorted_ids})
-            self._broadcast(MT.LOBBY_START_ACK, {"participants_hash": p_hash})
+            self._broadcast(
+                MT.LOBBY_START_ACK,
+                {
+                    "lobby_peer_id": self.my_lobby_peer_id,
+                    "participants_hash": p_hash,
+                },
+            )
 
-        if self.proposed_hash and len(self.roster) >= MIN_PLAYERS and len(self.acks_received) >= len(self.roster):
+        roster_ids = set(self.roster.keys())
+        if (
+            self.proposed_hash
+            and len(roster_ids) >= MIN_PLAYERS
+            and roster_ids.issubset(self.acks_received)
+        ):
           manifest = {}
           my_peer_id = None
-          for idx, lpid in enumerate(sorted(self.roster.keys()), start=1):
+          for idx, lpid in enumerate(sorted(roster_ids), start=1):
             info = self.roster[lpid]
             manifest[idx] = {
                 "display_name": info["display_name"],
